@@ -61,9 +61,21 @@ One package, one collection, both named **`apcsp`**. This is what ships.
   `private/extras.rkt`, and `local` from ISL (BSL's `define` already works inside it). To add a level (`bsl+`, `isl`, ...), copy this pair using the
   matching `lang/htdp-*` module and the options in `htdp/<level>/lang/reader.rkt`. Names
   clashing with `extras.rkt` differ per level.
+
+  `bsl.rkt` renames `htdp/bsl`'s `mixed` to `OneOf` and binds `mixed` to a macro that
+  reports `mixed: use OneOf instead`. Leaving `mixed` unbound is not enough: `htdp/bsl`'s
+  signature parser matches an unbound identifier by name, so `(mixed ...)` would still
+  work inside a signature. Rename other signature forms the same way. Also note that
+  `htdp/bsl` has its own signature syntax (`lang/private/signature-syntax.rkt`), distinct
+  from `deinprogramm`'s, and students' `:` and `signature` only recognize its bindings.
+  F1 and the blue box on `OneOf` still show the docs for `mixed`.
 - `private/extras.rkt` — what `htdp/bsl` lacks: image and event signatures, `ε`,
-  degree-based trig, and exact number predicates. It began as `apcsp.rkt` on the class
+  degree-based trig, and exact number predicates, with `Integer`, `Rational`, and
+  `Natural` signatures that match them. It began as `apcsp.rkt` on the class
   site, which students used to download and `require`.
+- `bsl-test.rkt` — rackunit tests for `apcsp/bsl`'s signatures. Signature violations in
+  a `#lang apcsp/bsl` program do not make `raco test` fail, so these check signatures
+  directly with `apply-signature`.
 - `pseudocode/` — `#lang apcsp/pseudocode`, described below.
 
 A two-part `#lang` name needs a `lang/reader.rkt`; it never finds `main.rkt`'s `reader`
@@ -116,8 +128,9 @@ These are not installed. `apcsp-lib/` no longer holds anything that ships.
   see `reference/README.md`.
 
 `apcsp/bsl` uses `deinprogramm` directly and needs none of this. The signature trees
-exist to rename things: capitalized type names, `mixed` as `OneOf`, and so on. **Open
-decision:** which tree to build that on, and how it feeds into `apcsp/bsl`.
+exist to rename things: capitalized type names and so on. (`mixed` as `OneOf` is already
+done in `bsl.rkt` without them.) **Open decision:** which tree to build that on, and how
+it feeds into `apcsp/bsl`, or whether renaming in `bsl.rkt` is enough.
 
 ### `unfinished-languages` branch
 
