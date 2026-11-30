@@ -1,6 +1,7 @@
 #lang racket/base
 ;; Tests for #lang apcsp/bsl: the number signatures accept only what the
-;; matching predicates accept, so Rational agrees with rational? and so on.
+;; matching predicates accept, so Rational agrees with rational? and so on,
+;; and OneOf replaces mixed.
 ;; Remember that BSL reads 2.0 as exact; only #i literals and results like
 ;; (sqrt 2) are inexact.
 (require rackunit
@@ -8,7 +9,11 @@
                   apply-signature exn:fail:contract:signature?)
          (only-in "bsl.rkt"
                   Rational Integer Natural Real Number
-                  rational? integer? natural?))
+                  rational? integer? natural?
+                  signature OneOf Image Color String)
+         (only-in 2htdp/image square))
+
+(define-namespace-anchor anchor)
 
 (define (accepts? sig val)
   (with-handlers ([exn:fail:contract:signature? (lambda (e) #f)])
@@ -39,3 +44,25 @@
   (check-true (accepts? Real #i2.0))
   (check-true (accepts? Number (sqrt 2)))
   (check-true (accepts? Number +i)))
+
+(test-case "OneOf accepts what any of its signatures accepts"
+  (define ImageOrColor (signature (OneOf Image Color)))
+  (check-true (accepts? ImageOrColor "red"))
+  (check-true (accepts? ImageOrColor (square 10 "solid" "red")))
+  (check-false (accepts? ImageOrColor 5))
+  (check-true (accepts? (signature (OneOf Natural String)) "five"))
+  (check-false (accepts? (signature (OneOf Natural String)) #i5.0)))
+
+(test-case "OneOf outside a signature is a syntax error that says OneOf"
+  (define ns (namespace-anchor->empty-namespace anchor))
+  (parameterize ([current-namespace ns])
+    (namespace-require 'apcsp/bsl)
+    (check-exn #rx"OneOf: may only occur within signatures"
+               (lambda () (expand '(OneOf 1 2))))))
+
+(test-case "mixed is an error that points to OneOf"
+  (define ns (namespace-anchor->empty-namespace anchor))
+  (parameterize ([current-namespace ns])
+    (namespace-require 'apcsp/bsl)
+    (check-exn #rx"mixed: use OneOf instead"
+               (lambda () (expand '(signature (mixed String Image)))))))
