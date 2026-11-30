@@ -14,6 +14,7 @@
 
 (provide ε
          sin-deg cos-deg tan-deg
+         Rational Integer Natural
          Image Color
          Mode XPlace YPlace Angle PulledPoint
          SideCount StepCount Posn Pen PenStyle PenCap PenJoin
@@ -29,6 +30,12 @@
 
 (define (exact-rational? x)
   (and (rational? x) (exact? x)))
+
+; htdp/bsl's versions accept inexact numbers; these match rational?, integer?,
+; and natural? as renamed above.
+(define Rational (signature Rational (predicate exact-rational?)))
+(define Integer (signature Integer (predicate exact-integer?)))
+(define Natural (signature Natural (predicate exact-nonnegative-integer?)))
 
 (define (sin-deg degrees)
   (sin (degrees->radians degrees)))
