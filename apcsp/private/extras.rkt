@@ -6,7 +6,13 @@
          2htdp/image
          2htdp/universe
          lang/posn
-         rackunit)
+         rackunit
+         (only-in picturing-programs
+                  flip-main flip-other
+                  rotate-cw rotate-ccw rotate-180
+                  crop-top crop-bottom crop-left crop-right
+                  pic:bloch pic:book pic:calendar pic:hacker
+                  pic:hieroglyphics pic:scheme-logo pic:stick-figure))
 
 (print-boolean-long-form #f)
 (abbreviate-cons-as-list #t)
@@ -23,7 +29,7 @@
                      [exact-integer? integer?]
                      [exact-nonnegative-integer? natural?])
          read eof-object?
-         (all-from-out 2htdp/image 2htdp/universe))
+         (all-from-out 2htdp/image 2htdp/universe picturing-programs))
 
 
 (define ε 0.000000000001)

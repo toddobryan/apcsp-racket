@@ -71,8 +71,10 @@ One package, one collection, both named **`apcsp`**. This is what ships.
   F1 and the blue box on `OneOf` still show the docs for `mixed`.
 - `private/extras.rkt` — what `htdp/bsl` lacks: image and event signatures, `ε`,
   degree-based trig, and exact number predicates, with `Integer`, `Rational`, and
-  `Natural` signatures that match them. It began as `apcsp.rkt` on the class
-  site, which students used to download and `require`.
+  `Natural` signatures that match them. From `picturing-programs` it re-exports the
+  `flip-`, `rotate-`, and `crop-` functions and the `pic:` sample pictures, but not
+  the rest (`map-image` and friends need first-class functions). It began as
+  `apcsp.rkt` on the class site, which students used to download and `require`.
 - `bsl-test.rkt` — rackunit tests for `apcsp/bsl`'s signatures. Signature violations in
   a `#lang apcsp/bsl` program do not make `raco test` fail, so these check signatures
   directly with `apply-signature`.
