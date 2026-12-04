@@ -16,8 +16,8 @@ teaching languages. The goal is a package students install with `raco`.
   `website/` directory was removed once its content was confirmed present there. All
   website changes belong in `dupontmanual-org`.
 - **`toddobryan/apcsp`** — **deleted.** Everything unique to it was copied here first
-  (`apcsp-lib/signature/`, `apcsp-lib/apcsp/record.rkt`, `apcsp-test/`, `reference/`,
-  and `apcsp-racket/private/primitives.rkt`); its `website/` and
+  (`apcsp-lib/signature/`, `apcsp-lib/apcsp/record.rkt`, `apcsp-test/`, `reference/`
+  (since removed; see below), and `apcsp-racket/private/primitives.rkt`); its `website/` and
   `apcsp-lib/pseudocode/` were older copies of what lives here and in
   `dupontmanual-org`. Nothing references it any more.
 
@@ -126,9 +126,6 @@ These are not installed. `apcsp-lib/` no longer holds anything that ships.
   racket -e '(require "apcsp-test/signature.rkt" rackunit/text-ui) (run-tests all-signature-tests)'
   ```
 
-- `reference/` — *Schreibe Dein Programm!* plus its machine translation (21 MB of PDFs);
-  see `reference/README.md`.
-
 `apcsp/bsl` uses `deinprogramm` directly and needs none of this. The signature trees
 exist to rename things: capitalized type names and so on. (`mixed` as `OneOf` is already
 done in `bsl.rkt` without them.) **Open decision:** which tree to build that on, and how
@@ -149,9 +146,21 @@ by name with `raco pkg install --auto apcsp` or the DrRacket Package Manager, an
 goes on the LTSP client image with `sudo raco pkg install -i --auto apcsp`. The catalog
 entry's source is `https://github.com/toddobryan/apcsp-racket.git?path=apcsp`.
 
+**Not on the catalog yet**, so installing by name fails. Until it is, install from that
+URL instead: `sudo raco pkg install -i --auto --name apcsp '<url>'`. That is how it
+went onto the LTSP client image (2026-12-03). Once it is published, switch that install
+to the catalog with `sudo raco pkg update -i --lookup apcsp`.
+
+The image is built with the separate `ltsp-setup` tool, which has no step for Racket
+packages. `apcsp` was installed by hand on its client-template VM, so it lasts only as
+long as that VM's disk and Racket installation. A Racket upgrade or a rebuilt template
+drops it.
+
 ## Reference material
 
-`reference/` holds *Schreibe Dein Programm!* by Sperber and Klaeren (CC BY-SA 4.0)
-plus a machine translation. It is the pedagogical source for the signature system
-here, and uses the same `(: name (Arg -> Result))` notation the signature code
-implements.
+*Schreibe Dein Programm!* by Sperber and Klaeren (CC BY-SA 4.0) is the pedagogical
+source for the signature system here, and uses the same `(: name (Arg -> Result))`
+notation the signature code implements. Its PDF and a machine translation
+(`WriteYourProgramPart1.pdf`, `WriteYourProgramPart2.pdf`) used to live in
+`reference/`, which was removed from the repo. Recover them from git history with
+`git checkout 3a9f4e9 -- reference`; this repo is the only copy of the translation.
